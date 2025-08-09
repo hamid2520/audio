@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time AI Voice Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎙️ AI Voice Chat</h1>
+            <p>Have a natural conversation with AI using your voice</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Status Indicator -->
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="status-label">Connection:</span>
+                    <span id="connection-status" class="status-value">Disconnected</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Microphone:</span>
+                    <span id="mic-status" class="status-value">Inactive</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">AI:</span>
+                    <span id="ai-status" class="status-value">Idle</span>
+                </div>
+            </div>
+
+            <!-- Voice Activity Visualizer -->
+            <div class="voice-visualizer">
+                <canvas id="voice-canvas" width="400" height="100"></canvas>
+                <div class="voice-level-indicator">
+                    <div id="voice-level" class="voice-level"></div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <button id="start-btn" class="btn btn-primary">
+                    <span class="btn-icon">🎤</span>
+                    Start Conversation
+                </button>
+                <button id="stop-btn" class="btn btn-secondary" disabled>
+                    <span class="btn-icon">⏹️</span>
+                    Stop
+                </button>
+                <button id="interrupt-btn" class="btn btn-warning" disabled>
+                    <span class="btn-icon">✋</span>
+                    Interrupt AI
+                </button>
+                <button id="clear-btn" class="btn btn-info">
+                    <span class="btn-icon">🗑️</span>
+                    Clear History
+                </button>
+            </div>
+
+            <!-- Transcript Display -->
+            <div class="transcript-container">
+                <h3>Conversation</h3>
+                <div id="transcript" class="transcript">
+                    <div class="transcript-item system">
+                        <div class="transcript-content">
+                            Click "Start Conversation" to begin voice chat with AI
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Panel (Collapsible) -->
+            <div class="settings-container">
+                <button class="settings-toggle" onclick="toggleSettings()">
+                    ⚙️ Settings
+                </button>
+                <div id="settings-panel" class="settings-panel">
+                    <div class="setting-group">
+                        <label for="sensitivity">Voice Sensitivity:</label>
+                        <input type="range" id="sensitivity" min="0.001" max="0.1" step="0.001" value="0.01">
+                        <span id="sensitivity-value">0.01</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="silence-duration">Silence Duration (s):</label>
+                        <input type="range" id="silence-duration" min="0.5" max="3.0" step="0.1" value="1.0">
+                        <span id="silence-duration-value">1.0</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="auto-scroll">Auto-scroll transcript:</label>
+                        <input type="checkbox" id="auto-scroll" checked>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by RealtimeSTT, RealtimeTTS, and Google Gemini</p>
+        </footer>
+    </div>
+
+    <!-- Audio element for playback -->
+    <audio id="audio-player" autoplay></audio>
+
+    <!-- Scripts -->
+    <script src="/static/audio-processor.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

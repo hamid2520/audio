@@ -1,0 +1,31 @@
+fastapi
+uvicorn[standard]
+websockets
+python-multipart
+pydantic
+pydantic-settings
+python-dotenv
+
+# AI/ML Libraries
+RealtimeSTT
+RealtimeTTS
+transformers
+torch
+torchaudio
+numpy
+scipy
+
+# Google AI
+google-generativeai
+
+# Audio processing
+pyaudio
+
+# Optional TTS engines
+# coqui-tts  # Commented out due to compatibility issues
+TTS
+
+# Development
+pytest
+black
+flake8
